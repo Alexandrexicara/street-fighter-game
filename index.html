@@ -1,34 +1,35 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <meta name="theme-color" content="#090b18">
-  <title>RIVAL ARENA — Jogo de luta</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080b16"><meta name="description" content="Rival Arena — jogo arcade de luta 2D original.">
+<title>Rival Arena — Arcade Fighting</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="shell">
-    <header class="top">
-      <div class="brand"><span class="mark">RA</span><div><strong>RIVAL ARENA</strong><small>ARCADE FIGHTING · PROTÓTIPO 01</small></div></div>
-      <div class="top-actions"><span class="live-dot">●</span> MODO ARCADE <button id="soundBtn" class="small-btn" aria-label="Ativar ou desativar som">SOM: OFF</button></div>
-    </header>
-    <section class="game-card">
-      <div class="arena-head"><div><span class="eyebrow">BATALHA 01</span><h1>DESAFIO DE LUTADORES</h1></div><div class="round" id="roundLabel">ROUND 1</div></div>
-      <div class="hud">
-        <div class="fighter-hud"><div class="fighter-name"><b>01</b><span>KAIO</span><em>JOGADOR</em></div><div class="health"><i id="pHealth"></i></div><div class="meter"><i id="pMeter"></i></div></div>
-        <div class="timer" id="timer">99</div>
-        <div class="fighter-hud enemy-hud"><div class="fighter-name"><em>CPU</em><span>NYX</span><b>02</b></div><div class="health"><i id="eHealth"></i></div><div class="meter"><i id="eMeter"></i></div></div>
-      </div>
-      <div class="stage-wrap"><canvas id="game" width="960" height="480" aria-label="Arena de luta"></canvas><div id="overlay" class="overlay"><div class="overlay-box"><span class="eyebrow">RIVAL ARENA ORIGINAL</span><h2>PREPARE-SE<br>PARA LUTAR</h2><p>Entre na arena e prove sua habilidade.</p><button id="startBtn" class="main-btn">COMEÇAR LUTA <span>▶</span></button></div></div><div class="stage-caption"><span>NEON DISTRICT</span><span>FIGHT SYSTEM v0.1</span></div></div>
-      <div class="status" id="status">Pressione COMEÇAR LUTA para iniciar.</div>
-    </section>
-    <section class="controls">
-      <div class="control-copy"><span class="eyebrow">CONTROLES DO JOGADOR</span><h2>DOMINE A ARENA</h2><p>Teclado: <b>A / D</b> mover · <b>W</b> pular · <b>S</b> agachar/defender · <b>J</b> soco · <b>K</b> chute · <b>L</b> especial</p><p class="hint">No celular, use os botões na tela. Segure para repetir movimentos.</p></div>
-      <div class="touch-controls"><div class="pad"><button data-key="a">◀</button><button data-key="w">▲</button><button data-key="s">▼</button><button data-key="d">▶</button></div><div class="actions"><button data-key="j" class="punch">SOCO</button><button data-key="k" class="kick">CHUTE</button><button data-key="l" class="special">ESPECIAL</button></div></div>
-    </section>
-    <footer>RIVAL ARENA é um projeto original de jogo de luta. Personagens e identidade próprios.</footer>
-  </main>
-  <script src="game.js"></script>
-</body>
-</html>
+<main class="app">
+<header class="topbar"><a class="brand" href="#" aria-label="Rival Arena"><span class="brand-mark">RA</span><span><b>RIVAL ARENA</b><small>ARCADE FIGHTING CHAMPIONSHIP</small></span></a><div class="top-right"><span class="online"><i></i> ARCADE READY</span><button id="soundBtn" class="icon-btn" title="Som ligado/desligado">♫ <span>SOM ON</span></button></div></header>
+<section class="game-panel">
+<div class="panel-title"><div><span class="eyebrow">CAMPEONATO DE COMBATE</span><h1>ESCOLHA SEU DESTINO</h1></div><span class="build-tag">EDIÇÃO ARCADE · 1.0</span></div>
+<div class="arena-hud">
+<div class="fighter-bar"><div class="fighter-label"><span class="player-tag">P1</span><strong id="pName">KAIO</strong><small>JOGADOR 1</small></div><div class="health-track"><i id="pHealth"></i></div><div class="energy-track"><i id="pEnergy"></i></div></div>
+<div class="center-hud"><span id="roundLabel">ROUND 1</span><strong id="timer">99</strong><small id="scoreLabel">0 — 0</small></div>
+<div class="fighter-bar right"><div class="fighter-label"><small id="cpuLabel">CPU</small><strong id="eName">NYX</strong><span class="player-tag p2">P2</span></div><div class="health-track"><i id="eHealth"></i></div><div class="energy-track"><i id="eEnergy"></i></div></div>
+</div>
+<div class="canvas-frame"><canvas id="game" width="960" height="500" aria-label="Arena de luta Rival Arena"></canvas>
+<div id="menu" class="screen-layer"><div class="menu-card"><span class="eyebrow">BEM-VINDO À ARENA</span><h2>READY<br><em>TO FIGHT?</em></h2><p>Dois rivais. Uma arena. Só um campeão.</p>
+<div class="select-row"><label for="fighterSelect">SEU LUTADOR</label><select id="fighterSelect"><option value="kaio">KAIO · O DRAGÃO AZUL</option><option value="brasa">BRASA · PUNHO DE FOGO</option><option value="luna">LUNA · LÂMINA CELESTE</option></select></div>
+<div class="select-row"><label for="modeSelect">MODO DE JOGO</label><select id="modeSelect"><option value="cpu">1 JOGADOR VS CPU</option><option value="local">2 JOGADORES LOCAL</option></select></div>
+<div class="select-row"><label for="difficultySelect">DIFICULDADE</label><select id="difficultySelect"><option value="easy">INICIANTE</option><option value="normal" selected>GUERREIRO</option><option value="hard">LENDÁRIO</option></select></div>
+<button id="startBtn" class="primary-btn">INICIAR COMBATE <span>▶</span></button></div></div>
+<div id="result" class="screen-layer hidden"><div class="menu-card result-card"><span class="eyebrow">FIM DE ROUND</span><h2 id="resultTitle">VITÓRIA!</h2><p id="resultText">A arena tem um novo campeão.</p><button id="nextBtn" class="primary-btn">CONTINUAR <span>▶</span></button></div></div>
+<div id="pause" class="screen-layer hidden"><div class="menu-card result-card"><span class="eyebrow">PAUSA</span><h2>PAUSADO</h2><p>Respire. A próxima luta espera.</p><button id="resumeBtn" class="primary-btn">VOLTAR À LUTA <span>▶</span></button></div></div>
+<div class="stage-label"><span>NEON DISTRICT · SETOR 09</span><span>RIVAL ARENA ORIGINAL</span></div></div>
+<div class="game-status" id="status">Selecione seu lutador e entre na arena.</div>
+</section>
+<section class="below">
+<div class="guide"><span class="eyebrow">MANUAL DO LUTADOR</span><h2>DOMINE CADA MOVIMENTO</h2><div class="key-grid">
+<div><kbd>A</kbd><kbd>D</kbd><span>MOVER</span></div><div><kbd>W</kbd><span>PULAR</span></div><div><kbd>S</kbd><span>DEFENDER / AGACHAR</span></div><div><kbd>J</kbd><span>SOCO</span></div><div><kbd>K</kbd><span>CHUTE</span></div><div><kbd>L</kbd><span>ESPECIAL</span></div><div><kbd>SHIFT</kbd><span>DASH</span></div><div><kbd>ESC</kbd><span>PAUSAR</span></div></div><p class="two-player-help"><b>2 jogadores:</b> P1 usa A/D/W/S + J/K/L. P2 usa ←/→/↑/↓ + 1/2/3 do teclado principal.</p></div>
+<div class="touch-guide"><span class="eyebrow">CONTROLES TOUCH</span><h2>JOGUE NO CELULAR</h2><div class="touch-controls"><div class="dpad"><button data-key="a">◀</button><button data-key="w">▲</button><button data-key="s">▼</button><button data-key="d">▶</button></div><div class="action-pad"><button data-key="j" class="punch">SOCO</button><button data-key="k" class="kick">CHUTE</button><button data-key="l" class="special">ESPECIAL</button></div></div></div>
+</section>
+<footer><span>RIVAL ARENA © 2026</span><span>PERSONAGENS E UNIVERSO ORIGINAIS · FEITO PARA JOGAR</span></footer>
+</main><script src="game.js"></script></body></html>
