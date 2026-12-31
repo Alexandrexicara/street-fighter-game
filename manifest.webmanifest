@@ -1,0 +1,19 @@
+{
+  "name": "Rival Arena — Arcade Fighting",
+  "short_name": "Rival Arena",
+  "description": "Jogo de luta 2D original para navegador.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#080b16",
+  "theme_color": "#080b16",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
