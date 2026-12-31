@@ -1,0 +1,11 @@
+{
+  "name": "rival-arena",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Original 2D arcade fighting game",
+  "scripts": {
+    "check": "node --check game.js",
+    "validate": "node scripts/validate.js",
+    "test": "npm run check && npm run validate"
+  }
+}
