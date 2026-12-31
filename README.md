@@ -1,27 +1,52 @@
-# Rival Arena — protótipo de jogo de luta
+# Rival Arena — jogo de luta arcade 2D
 
-Jogo de luta 2D original, feito com HTML, CSS e JavaScript Canvas. Projeto estático, sem servidor ou dependências obrigatórias.
+Rival Arena é um jogo de luta original, desenvolvido em HTML5 Canvas, CSS e JavaScript puro. Não precisa de servidor, banco de dados ou instalação de dependências para jogar.
 
-## Executar
-Abra `index.html` no navegador ou publique a raiz do repositório em um host estático (por exemplo, Netlify).
+## Jogar localmente
+1. Baixe o repositório ou abra a pasta no computador.
+2. Abra `index.html` em um navegador moderno.
+3. Se quiser testar a instalação/offline (PWA), publique em HTTPS.
 
-## Controles
-- A / D: andar para trás / frente
+## Publicar no Netlify
+O repositório já inclui `netlify.toml`. No Netlify, importe este repositório do GitHub e mantenha:
+- Build command: vazio
+- Publish directory: `.`
+- Base directory: vazio
+
+## Controles — jogador 1
+- A / D: mover para esquerda e direita
 - W: pular
-- S: agachar / defender
+- S: defender / agachar
 - J: soco
 - K: chute
-- L: golpe especial (consome 35 pontos de energia)
+- L: golpe especial (consome 35 de energia)
+- Shift: dash
+- Esc: pausar
 
-Também há controles de toque para celular.
+## Dois jogadores no mesmo teclado
+Selecione **2 JOGADORES LOCAL** no menu:
+- Jogador 1: A / D / W / S + J / K / L
+- Jogador 2: setas + 1 / 2 / 3 do teclado principal
+- Enter: dash do jogador 2
 
-## Estado atual
-Primeiro protótipo jogável: arena, dois lutadores originais desenhados por Canvas, barras de vida e energia, cronômetro, movimentação, ataques, defesa/agachamento, golpe especial, partículas de impacto, adversário controlado pelo computador e suporte a controles touch.
+## Conteúdo implementado
+- Três lutadores selecionáveis para o jogador 1 e rivais alternativos controlados pela CPU.
+- Modo solo contra CPU com três níveis de dificuldade.
+- Modo local para dois jogadores.
+- Movimento, salto, defesa, agachamento e dash.
+- Socos, chutes, golpes especiais em projéteis, energia e dano bloqueado.
+- Sistema de combos, atordoamento, empurrão, partículas e efeitos sonoros sintetizados.
+- Melhor de três rounds, cronômetro, placar, vitória, derrota e empate.
+- Três variações visuais de cenário.
+- Controles touch para celular e interface responsiva.
+- PWA instalável e cache offline dos arquivos centrais.
 
-## Próximas etapas
-- Substituir os desenhos provisórios por spritesheets originais e animações completas.
-- Refinar colisões, hitboxes, combos, recuperação e balanceamento.
-- Adicionar seleção de personagens, cenários, sons, música e modo para dois jogadores.
-- Testar em navegadores móveis e desktop.
+## Arquivos
+- `index.html`: interface, menu, seleção de lutador e HUD.
+- `style.css`: layout responsivo e identidade visual.
+- `game.js`: motor de luta, física, IA, ataques, colisões, renderização e áudio.
+- `manifest.webmanifest`, `sw.js`, `icon.svg`: instalação, modo offline e ícone.
+- `netlify.toml`: configuração de publicação estática.
 
-Os nomes, personagens, arte e identidade deste projeto são originais; não utiliza assets oficiais de Street Fighter.
+## Identidade e direitos
+Kaio, Brasa, Luna, Nyx, Rival Arena, cenários e arte vetorial procedural são criações originais deste projeto. O jogo usa mecânicas gerais do gênero de luta, sem reutilizar personagens, marcas, músicas ou imagens oficiais de outras franquias.
